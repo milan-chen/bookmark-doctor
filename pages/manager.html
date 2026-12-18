@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>书签医生</title>
+  <link rel="stylesheet" href="manager.css">
+</head>
+<body>
+  <header class="toolbar">
+    <input type="search" id="search" class="search" placeholder="搜索标题或网址…" autocomplete="off">
+    <button id="btn-check-all" class="btn primary">全量检测</button>
+    <button id="btn-check-selected" class="btn">检测选中</button>
+    <button id="btn-stop" class="btn" hidden>停止</button>
+    <span class="spacer"></span>
+    <button id="btn-move" class="btn">移动到…</button>
+    <button id="btn-rename" class="btn">重命名</button>
+    <button id="btn-export" class="btn">导出全部</button>
+    <button id="btn-settings" class="btn">设置</button>
+    <button id="btn-delete" class="btn danger">删除选中</button>
+  </header>
+
+  <div id="progress-wrap" class="progress-wrap" hidden>
+    <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+    <span id="progress-text" class="progress-text"></span>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="tree" id="folder-tree"></div>
+      <div class="filters" id="filters">
+        <label><input type="radio" name="filter" value="all" checked> 全部 <span class="cnt" id="cnt-all"></span></label>
+        <label><input type="radio" name="filter" value="dead"> 失效 <span class="cnt dead" id="cnt-dead"></span></label>
+        <label><input type="radio" name="filter" value="suspicious"> 可疑 <span class="cnt warn" id="cnt-suspicious"></span></label>
+        <label><input type="radio" name="filter" value="ok"> 正常 <span class="cnt ok" id="cnt-ok"></span></label>
+        <label><input type="radio" name="filter" value="unchecked"> 未检测 <span class="cnt" id="cnt-unchecked"></span></label>
+        <label><input type="radio" name="filter" value="duplicate"> 重复 <span class="cnt" id="cnt-duplicate"></span></label>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div class="list-head">
+        <input type="checkbox" id="select-all" title="全选当前筛选结果">
+        <span class="col-title">标题</span>
+        <span class="col-status">状态</span>
+        <span class="col-folder">文件夹</span>
+      </div>
+      <div class="list" id="bookmark-list"></div>
+      <div class="pagination" id="pagination"></div>
+    </main>
+  </div>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-box" id="modal-box"></div>
+  </div>
+  <div id="toast" class="toast" hidden></div>
+
+  <script type="module" src="manager.js"></script>
+</body>
+</html>

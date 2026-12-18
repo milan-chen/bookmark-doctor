@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "书签医生 Bookmark Doctor",
+  "version": "0.1.0",
+  "description": "批量检测书签是否失效并分类罗列，支持失效集中处理、重复网址检测、批量移动/重命名。",
+  "permissions": ["bookmarks", "storage", "alarms", "webRequest"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "打开书签医生",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
